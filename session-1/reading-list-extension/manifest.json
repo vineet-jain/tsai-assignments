@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Quick Reading List",
+  "version": "1.0",
+  "description": "Provides a floating button to easily add web hyperlinks to your Chrome Reading List.",
+  "permissions": [
+    "readingList"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "css": ["styles.css"],
+      "js": ["content.js"]
+    }
+  ]
+}

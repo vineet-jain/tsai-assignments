@@ -1,0 +1,69 @@
+/* Float button styling */
+#chrome-rl-extension-btn {
+  position: absolute;
+  z-index: 2147483647; /* Ensure it stays on top */
+  display: none;
+  background: white !important;
+  border: 1px solid #dadce0 !important;
+  border-radius: 50% !important;
+  width: 24px !important;
+  height: 24px !important;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24) !important;
+  cursor: pointer !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  color: #1a73e8 !important;
+  transform: translate(4px, -12px); /* Offset to place it to the top-right of the link slightly */
+  animation: rl-fade-in 0.15s ease-out;
+}
+
+#chrome-rl-extension-btn.visible {
+  display: flex !important;
+}
+
+#chrome-rl-extension-btn:hover {
+  background: #f8f9fa !important;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2) !important;
+  transform: translate(4px, -12px) scale(1.1);
+  transition: transform 0.1s ease;
+}
+
+#chrome-rl-extension-btn svg {
+  width: 14px !important;
+  height: 14px !important;
+  fill: currentColor !important;
+  pointer-events: none; /* Ignore pointer on svg so button gets the click */
+}
+
+/* Toast notification */
+#chrome-rl-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: #323232;
+  color: white;
+  padding: 12px 24px;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 14px;
+  z-index: 2147483647;
+  display: none;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+#chrome-rl-toast.visible {
+  display: block;
+  animation: rl-slide-up 0.3s ease-out;
+}
+
+@keyframes rl-fade-in {
+  from { opacity: 0; transform: translate(4px, -12px) scale(0.8); }
+  to { opacity: 1; transform: translate(4px, -12px) scale(1); }
+}
+
+@keyframes rl-slide-up {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
